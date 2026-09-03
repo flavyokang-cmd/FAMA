@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./Register.css";
 
 function Register() {
   const navigate = useNavigate();
@@ -59,120 +58,283 @@ function Register() {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage(`✅ ${data.message}`);
+        setMessage(
+          "✅ Account created successfully! Redirecting..."
+        );
 
         setTimeout(() => {
           navigate("/login");
         }, 1500);
       } else {
-        setMessage(`❌ ${data.message}`);
+        setMessage(
+          `❌ ${data.message || "Registration failed."}`
+        );
       }
     } catch (error) {
-      setMessage("❌ Unable to connect to the FAMA server.");
+      console.error(error);
+      setMessage(
+        "❌ Unable to connect to the FAMA server. Make sure the backend is running."
+      );
     }
 
     setLoading(false);
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-        <div className="auth-logo">
-          <div className="auth-shield">🛡️</div>
-          <h1>FAMA</h1>
-          <p>Report. Search. Protect.</p>
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#081a33",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "30px",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "450px",
+          background: "#ffffff",
+          padding: "40px",
+          borderRadius: "16px",
+          boxShadow: "0 15px 50px rgba(0,0,0,0.3)",
+        }}
+      >
+        {/* LOGO */}
+
+        <div style={{ textAlign: "center" }}>
+          <div style={{ fontSize: "50px" }}>
+            🛡️
+          </div>
+
+          <h1
+            style={{
+              margin: "5px 0",
+              color: "#081a33",
+            }}
+          >
+            FAMA
+          </h1>
+
+          <p
+            style={{
+              color: "#667085",
+              marginTop: "5px",
+            }}
+          >
+            Report. Search. Protect.
+          </p>
         </div>
 
-        <div className="auth-header">
-          <h2>Create an Account</h2>
-          <p>Create your FAMA account to manage your phone reports.</p>
+        {/* HEADER */}
+
+        <div style={{ marginTop: "30px" }}>
+          <h2
+            style={{
+              color: "#081a33",
+              marginBottom: "8px",
+            }}
+          >
+            Create an Account
+          </h2>
+
+          <p style={{ color: "#667085" }}>
+            Create your FAMA account to manage your phone
+            reports.
+          </p>
         </div>
+
+        {/* FORM */}
 
         <form onSubmit={handleSubmit}>
-          <div className="auth-group">
-            <label>Full Name</label>
-            <input
-              type="text"
-              name="full_name"
-              placeholder="Enter your full name"
-              value={formData.full_name}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <label
+            style={{
+              display: "block",
+              marginTop: "20px",
+              marginBottom: "7px",
+              fontWeight: "bold",
+            }}
+          >
+            Full Name
+          </label>
 
-          <div className="auth-group">
-            <label>Email Address</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <input
+            type="text"
+            name="full_name"
+            placeholder="Enter your full name"
+            value={formData.full_name}
+            onChange={handleChange}
+            required
+            style={inputStyle}
+          />
 
-          <div className="auth-group">
-            <label>Phone Number</label>
-            <input
-              type="text"
-              name="phone_number"
-              placeholder="Enter your phone number"
-              value={formData.phone_number}
-              onChange={handleChange}
-            />
-          </div>
+          <label
+            style={{
+              display: "block",
+              marginTop: "18px",
+              marginBottom: "7px",
+              fontWeight: "bold",
+            }}
+          >
+            Email Address
+          </label>
 
-          <div className="auth-group">
-            <label>Password</label>
-            <input
-              type="password"
-              name="password"
-              placeholder="Create a password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            style={inputStyle}
+          />
 
-          <div className="auth-group">
-            <label>Confirm Password</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Confirm your password"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <label
+            style={{
+              display: "block",
+              marginTop: "18px",
+              marginBottom: "7px",
+              fontWeight: "bold",
+            }}
+          >
+            Phone Number
+          </label>
+
+          <input
+            type="text"
+            name="phone_number"
+            placeholder="Enter your phone number"
+            value={formData.phone_number}
+            onChange={handleChange}
+            style={inputStyle}
+          />
+
+          <label
+            style={{
+              display: "block",
+              marginTop: "18px",
+              marginBottom: "7px",
+              fontWeight: "bold",
+            }}
+          >
+            Password
+          </label>
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+            style={inputStyle}
+          />
+
+          <label
+            style={{
+              display: "block",
+              marginTop: "18px",
+              marginBottom: "7px",
+              fontWeight: "bold",
+            }}
+          >
+            Confirm Password
+          </label>
+
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm your password"
+            value={formData.confirmPassword}
+            onChange={handleChange}
+            required
+            style={inputStyle}
+          />
 
           <button
             type="submit"
-            className="auth-button"
             disabled={loading}
+            style={{
+              width: "100%",
+              padding: "14px",
+              marginTop: "25px",
+              background: loading ? "#8aa4d6" : "#0b63f6",
+              color: "white",
+              border: "none",
+              borderRadius: "8px",
+              fontSize: "16px",
+              fontWeight: "bold",
+              cursor: loading ? "not-allowed" : "pointer",
+            }}
           >
-            {loading ? "Creating Account..." : "Create Account"}
+            {loading
+              ? "Creating Account..."
+              : "Create Account"}
           </button>
 
           {message && (
-            <p className="auth-message">
+            <p
+              style={{
+                marginTop: "15px",
+                textAlign: "center",
+                fontWeight: "bold",
+              }}
+            >
               {message}
             </p>
           )}
         </form>
 
-        <p className="auth-switch">
-          Already have an account? <Link to="/login">Login</Link>
+        {/* LOGIN */}
+
+        <p
+          style={{
+            textAlign: "center",
+            marginTop: "25px",
+            color: "#667085",
+          }}
+        >
+          Already have an account?{" "}
+          <Link
+            to="/login"
+            style={{
+              color: "#0b63f6",
+              fontWeight: "bold",
+              textDecoration: "none",
+            }}
+          >
+            Login
+          </Link>
         </p>
 
-        <Link to="/" className="back-home">
-          ← Back to FAMA Home
-        </Link>
+        {/* BACK */}
+
+        <p style={{ textAlign: "center" }}>
+          <Link
+            to="/login"
+            style={{
+              color: "#667085",
+              textDecoration: "none",
+            }}
+          >
+            ← Back to Login
+          </Link>
+        </p>
       </div>
     </div>
   );
 }
+
+const inputStyle = {
+  width: "100%",
+  padding: "13px",
+  border: "1px solid #d0d5dd",
+  borderRadius: "8px",
+  fontSize: "15px",
+  outline: "none",
+  boxSizing: "border-box",
+};
 
 export default Register;

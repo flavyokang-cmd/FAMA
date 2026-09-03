@@ -1,0 +1,408 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.admin-page {
+  min-height: 100vh;
+  display: flex;
+  background: #f4f7fb;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.admin-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #081a33;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+}
+
+.admin-logo {
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  color: #081a33;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.admin-brand h2 {
+  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.admin-brand p {
+  color: #8fa3bf;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 3px;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-nav button,
+.admin-logout {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #aebed2;
+
+  padding: 14px;
+  border-radius: 8px;
+
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-nav button:hover {
+  background: #10294d;
+  color: #ffffff;
+}
+
+.admin-nav .active {
+  background: #ffffff;
+  color: #081a33;
+}
+
+.admin-logout {
+  margin-top: auto;
+  border: 1px solid #29405e;
+  color: #ffffff;
+}
+
+.admin-logout:hover {
+  background: #10294d;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.admin-main {
+  flex: 1;
+  padding: 50px;
+  max-width: 1500px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 45px;
+}
+
+.admin-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #587093;
+  margin-bottom: 12px;
+}
+
+.admin-header h1 {
+  font-size: 38px;
+  color: #081a33;
+  margin-bottom: 12px;
+}
+
+.admin-subtitle {
+  font-size: 15px;
+  color: #687386;
+}
+
+/* =========================
+   ADMIN USER
+========================= */
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #ffffff;
+  border: 1px solid #e4e8ef;
+  padding: 10px 16px;
+  border-radius: 12px;
+  min-width: 200px;
+}
+
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+
+  background: #081a33;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.admin-user strong {
+  display: block;
+  font-size: 14px;
+}
+
+.admin-user span {
+  display: block;
+  font-size: 12px;
+  color: #7b8493;
+  margin-top: 4px;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.admin-stat-card {
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.admin-stat-card span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #7b8493;
+  margin-bottom: 14px;
+}
+
+.admin-stat-card h2 {
+  font-size: 34px;
+  color: #081a33;
+  margin-bottom: 8px;
+}
+
+.admin-stat-card p {
+  font-size: 13px;
+  color: #7b8493;
+}
+
+/* =========================
+   REPORTS
+========================= */
+
+.admin-content {
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-radius: 14px;
+  padding: 30px;
+}
+
+.admin-content-header {
+  margin-bottom: 25px;
+}
+
+.admin-content-header p {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #7b8493;
+  margin-bottom: 8px;
+}
+
+.admin-content-header h2 {
+  font-size: 24px;
+  color: #081a33;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.admin-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 14px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #7b8493;
+  border-bottom: 1px solid #e8ecf2;
+}
+
+.admin-table td {
+  padding: 17px 14px;
+  font-size: 13px;
+  color: #354256;
+  border-bottom: 1px solid #edf0f4;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status-select {
+  border: 1px solid #dce2eb;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.status-select.reported {
+  background: #fff3cd;
+  color: #8a6700;
+}
+
+.status-select.under-review {
+  background: #e3edff;
+  color: #315a9e;
+}
+
+.status-select.recovered {
+  background: #dff5e8;
+  color: #267047;
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+
+.admin-delete-btn {
+  border: 1px solid #efc7c7;
+  background: #ffffff;
+  color: #b23a3a;
+
+  padding: 9px 13px;
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-delete-btn:hover {
+  background: #b23a3a;
+  color: #ffffff;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .admin-page {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .admin-brand {
+    margin-bottom: 25px;
+  }
+
+  .admin-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .admin-nav button {
+    white-space: nowrap;
+  }
+
+  .admin-logout {
+    margin-top: 25px;
+  }
+
+  .admin-main {
+    padding: 30px 20px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+  }
+
+  .admin-user {
+    width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header h1 {
+    font-size: 30px;
+  }
+
+  .admin-content {
+    padding: 20px;
+  }
+}

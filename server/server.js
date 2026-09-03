@@ -5,16 +5,16 @@ const bcrypt = require("bcryptjs");
 
 const app = express();
 
-// ===============================
+// ======================================================
 // MIDDLEWARE
-// ===============================
+// ======================================================
 
 app.use(cors());
 app.use(express.json());
 
-// ===============================
+// ======================================================
 // DATABASE CONNECTION
-// ===============================
+// ======================================================
 
 const db = mysql.createConnection({
   host: "localhost",
@@ -32,20 +32,36 @@ db.connect((err) => {
   }
 });
 
-// ===============================
-// TEST ROUTE
-// ===============================
+// ======================================================
+// HOME / TEST
+// ======================================================
 
 app.get("/", (req, res) => {
   res.send("FAMA Backend is running successfully!");
 });
 
-// ===============================
-// USER REGISTRATION
-// ===============================
+// ======================================================
+// API TEST
+// ======================================================
+
+app.get("/api/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "FAMA API is working correctly.",
+  });
+});
+
+// ======================================================
+// REGISTER
+// ======================================================
 
 app.post("/api/register", async (req, res) => {
-  const { full_name, email, phone_number, password } = req.body;
+  const {
+    full_name,
+    email,
+    phone_number,
+    password,
+  } = req.body;
 
   if (!full_name || !email || !password) {
     return res.status(400).json({
@@ -54,11 +70,16 @@ app.post("/api/register", async (req, res) => {
     });
   }
 
-  const checkSql = "SELECT id FROM users WHERE email = ?";
+  const checkSql = `
+    SELECT id
+    FROM users
+    WHERE email = ?
+    LIMIT 1
+  `;
 
   db.query(checkSql, [email], async (err, results) => {
     if (err) {
-      console.error("Database error:", err);
+      console.error("Registration check error:", err);
 
       return res.status(500).json({
         success: false,
@@ -118,12 +139,15 @@ app.post("/api/register", async (req, res) => {
   });
 });
 
-// ===============================
-// USER LOGIN
-// ===============================
+// ======================================================
+// LOGIN
+// ======================================================
 
 app.post("/api/login", (req, res) => {
-  const { email, password } = req.body;
+  const {
+    email,
+    password,
+  } = req.body;
 
   if (!email || !password) {
     return res.status(400).json({
@@ -132,7 +156,12 @@ app.post("/api/login", (req, res) => {
     });
   }
 
-  const sql = "SELECT * FROM users WHERE email = ? LIMIT 1";
+  const sql = `
+    SELECT *
+    FROM users
+    WHERE email = ?
+    LIMIT 1
+  `;
 
   db.query(sql, [email], async (err, results) => {
     if (err) {
@@ -188,9 +217,9 @@ app.post("/api/login", (req, res) => {
   });
 });
 
-// ===============================
+// ======================================================
 // CREATE PHONE REPORT
-// ===============================
+// ======================================================
 
 app.post("/api/reports", (req, res) => {
   const {
@@ -274,9 +303,9 @@ app.post("/api/reports", (req, res) => {
   );
 });
 
-// ===============================
+// ======================================================
 // GET ALL PHONE REPORTS
-// ===============================
+// ======================================================
 
 app.get("/api/reports", (req, res) => {
   const sql = `
@@ -287,7 +316,7 @@ app.get("/api/reports", (req, res) => {
 
   db.query(sql, (err, results) => {
     if (err) {
-      console.error("Database error:", err);
+      console.error("Get reports error:", err);
 
       return res.status(500).json({
         success: false,
@@ -302,11 +331,9 @@ app.get("/api/reports", (req, res) => {
   });
 });
 
-// ===============================
-// ADVANCED PHONE SEARCH
-// Search by IMEI, phone number,
-// brand, model, color, or location
-// ===============================
+// ======================================================
+// SEARCH PHONES
+// ======================================================
 
 app.get("/api/search", (req, res) => {
   const { query } = req.query;
@@ -318,8 +345,7 @@ app.get("/api/search", (req, res) => {
     });
   }
 
-  const searchQuery = query.trim();
-  const searchValue = `%${searchQuery}%`;
+  const searchValue = `%${query.trim()}%`;
 
   const sql = `
     SELECT *
@@ -364,9 +390,9 @@ app.get("/api/search", (req, res) => {
   );
 });
 
-// ===============================
-// GET LOGGED-IN USER'S REPORTS
-// ===============================
+// ======================================================
+// GET USER REPORTS
+// ======================================================
 
 app.get("/api/my-reports/:userId", (req, res) => {
   const { userId } = req.params;
@@ -395,9 +421,9 @@ app.get("/api/my-reports/:userId", (req, res) => {
   });
 });
 
-// ===============================
-// DELETE USER'S OWN REPORT
-// ===============================
+// ======================================================
+// DELETE USER REPORT
+// ======================================================
 
 app.delete("/api/reports/:reportId", (req, res) => {
   const { reportId } = req.params;
@@ -413,7 +439,8 @@ app.delete("/api/reports/:reportId", (req, res) => {
   const checkSql = `
     SELECT id
     FROM phone_reports
-    WHERE id = ? AND user_id = ?
+    WHERE id = ?
+    AND user_id = ?
   `;
 
   db.query(
@@ -439,7 +466,8 @@ app.delete("/api/reports/:reportId", (req, res) => {
 
       const deleteSql = `
         DELETE FROM phone_reports
-        WHERE id = ? AND user_id = ?
+        WHERE id = ?
+        AND user_id = ?
       `;
 
       db.query(
@@ -465,12 +493,264 @@ app.delete("/api/reports/:reportId", (req, res) => {
   );
 });
 
-// ===============================
+// ======================================================
+// LOCATION - SAVE PHONE LOCATION
+// ======================================================
+
+app.post("/api/location", (req, res) => {
+  const {
+    report_id,
+    user_id,
+    latitude,
+    longitude,
+  } = req.body;
+
+  if (
+    !report_id ||
+    !user_id ||
+    latitude === undefined ||
+    longitude === undefined
+  ) {
+    return res.status(400).json({
+      success: false,
+      message:
+        "Report ID, user ID, latitude and longitude are required.",
+    });
+  }
+
+  const checkSql = `
+    SELECT id
+    FROM phone_reports
+    WHERE id = ?
+    AND user_id = ?
+    LIMIT 1
+  `;
+
+  db.query(
+    checkSql,
+    [report_id, user_id],
+    (err, results) => {
+      if (err) {
+        console.error("Location report check error:", err);
+
+        return res.status(500).json({
+          success: false,
+          message: "Database error.",
+        });
+      }
+
+      if (results.length === 0) {
+        return res.status(404).json({
+          success: false,
+          message:
+            "Phone report not found or does not belong to this user.",
+        });
+      }
+
+      const sql = `
+        INSERT INTO locations (
+          report_id,
+          user_id,
+          latitude,
+          longitude
+        )
+        VALUES (?, ?, ?, ?)
+      `;
+
+      db.query(
+        sql,
+        [
+          report_id,
+          user_id,
+          latitude,
+          longitude,
+        ],
+        (locationErr, result) => {
+          if (locationErr) {
+            console.error(
+              "Location database error:",
+              locationErr
+            );
+
+            return res.status(500).json({
+              success: false,
+              message: "Failed to save phone location.",
+            });
+          }
+
+          res.status(201).json({
+            success: true,
+            message: "Phone location saved successfully.",
+            locationId: result.insertId,
+          });
+        }
+      );
+    }
+  );
+});
+
+// ======================================================
+// GET LATEST LOCATION FOR ONE REPORT
+// ======================================================
+
+app.get("/api/location/:reportId", (req, res) => {
+  const { reportId } = req.params;
+
+  const sql = `
+    SELECT
+      l.id,
+      l.report_id,
+      l.user_id,
+      l.latitude,
+      l.longitude,
+      l.created_at
+    FROM locations l
+    WHERE l.report_id = ?
+    ORDER BY l.created_at DESC
+    LIMIT 1
+  `;
+
+  db.query(sql, [reportId], (err, results) => {
+    if (err) {
+      console.error("Get location error:", err);
+
+      return res.status(500).json({
+        success: false,
+        message: "Failed to retrieve phone location.",
+      });
+    }
+
+    if (results.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "No location found for this phone.",
+      });
+    }
+
+    res.json({
+      success: true,
+      location: results[0],
+    });
+  });
+});
+
+// ======================================================
+// GET ALL LOCATIONS
+// ======================================================
+
+app.get("/api/locations", (req, res) => {
+  const sql = `
+    SELECT
+      l.id,
+      l.report_id,
+      l.user_id,
+      l.latitude,
+      l.longitude,
+      l.created_at,
+
+      p.brand,
+      p.model,
+      p.color,
+      p.imei,
+      p.phone_number,
+      p.incident_location
+
+    FROM locations l
+
+    LEFT JOIN phone_reports p
+      ON l.report_id = p.id
+
+    ORDER BY l.created_at DESC
+  `;
+
+  db.query(sql, (err, results) => {
+    if (err) {
+      console.error("Get locations error:", err);
+
+      return res.status(500).json({
+        success: false,
+        message: "Failed to retrieve locations.",
+      });
+    }
+
+    res.json({
+      success: true,
+      count: results.length,
+      locations: results,
+    });
+  });
+});
+
+// ======================================================
+// GET LOCATION HISTORY FOR ONE REPORT
+// ======================================================
+
+app.get("/api/location-history/:reportId", (req, res) => {
+  const { reportId } = req.params;
+
+  const sql = `
+    SELECT
+      id,
+      report_id,
+      user_id,
+      latitude,
+      longitude,
+      created_at
+    FROM locations
+    WHERE report_id = ?
+    ORDER BY created_at ASC
+  `;
+
+  db.query(sql, [reportId], (err, results) => {
+    if (err) {
+      console.error("Location history error:", err);
+
+      return res.status(500).json({
+        success: false,
+        message: "Failed to retrieve location history.",
+      });
+    }
+
+    res.json({
+      success: true,
+      count: results.length,
+      locations: results,
+    });
+  });
+});
+
+// ======================================================
+// API 404 HANDLER
+// ======================================================
+
+app.use("/api", (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "API endpoint not found.",
+  });
+});
+
+// ======================================================
+// GENERAL ERROR HANDLER
+// ======================================================
+
+app.use((err, req, res, next) => {
+  console.error("Server error:", err);
+
+  res.status(500).json({
+    success: false,
+    message: "Internal server error.",
+  });
+});
+
+// ======================================================
 // START SERVER
-// ===============================
+// ======================================================
 
 const PORT = 5000;
 
 app.listen(PORT, () => {
-  console.log(`🚀 FAMA server is running on port ${PORT}`);
+  console.log(
+    `🚀 FAMA server is running on port ${PORT}`
+  );
 });
