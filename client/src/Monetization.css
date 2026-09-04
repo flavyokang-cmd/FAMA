@@ -1,238 +1,143 @@
-/* ================================
-   FAMA MONETIZATION PAGES
-================================ */
+/* =========================================
+   FAMA PRICING PAGE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
 
 .monetization-page {
   min-height: 100vh;
   background: #f4f7fb;
-  padding: 35px;
-  font-family: Arial, sans-serif;
-  color: #10213b;
+  color: #172033;
+  font-family: Arial, Helvetica, sans-serif;
 }
+
+
+/* =========================================
+   HEADER
+========================================= */
 
 .monetization-header {
+  height: 78px;
+  background: #071a33;
+  padding: 0 6%;
   display: flex;
-  align-items: flex-start;
-  gap: 25px;
-  margin-bottom: 35px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
 }
 
-.monetization-header h1 {
-  margin: 8px 0;
-  font-size: 32px;
-  color: #081a33;
-}
 
-.monetization-header p {
-  margin: 0;
-  color: #667085;
-  font-size: 15px;
-}
+/* LOGO */
 
-.back-btn {
-  border: none;
-  background: white;
-  color: #10213b;
-  padding: 12px 18px;
-  border-radius: 10px;
+.monetization-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   cursor: pointer;
-  font-weight: 600;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
-.back-btn:hover {
-  background: #eaf2ff;
-}
-
-.security-label {
-  font-size: 12px;
-  color: #1769e0;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-}
-
-/* ================================
-   VERIFICATION
-================================ */
-
-.verification-card {
-  max-width: 700px;
-  margin: 0 auto;
-  background: white;
-  padding: 40px;
-  border-radius: 18px;
-  box-shadow: 0 8px 30px rgba(8, 26, 51, 0.08);
-}
-
-.card-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 15px;
-  background: #eaf2ff;
+.monetization-logo-mark {
+  width: 44px;
+  height: 44px;
+  background: #1683ff;
+  color: white;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  margin-bottom: 20px;
+  font-size: 23px;
+  font-weight: 800;
 }
 
-.verification-card h2 {
-  margin-bottom: 8px;
-}
-
-.card-description {
-  color: #667085;
-  margin-bottom: 30px;
-}
-
-.verification-card form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.verification-card label {
-  font-weight: 600;
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-.verification-card input,
-.verification-card select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d9e0ea;
-  border-radius: 10px;
-  font-size: 15px;
-  outline: none;
-}
-
-.verification-card input:focus,
-.verification-card select:focus {
-  border-color: #1769e0;
-}
-
-.primary-btn,
-.secondary-btn {
-  border: none;
-  padding: 13px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 14px;
-  transition: 0.2s;
-}
-
-.primary-btn {
-  background: #1769e0;
+.monetization-logo h2 {
+  margin: 0;
   color: white;
-  margin-top: 15px;
+  font-size: 21px;
+  letter-spacing: 1px;
 }
 
-.primary-btn:hover {
-  background: #0e55bd;
-  transform: translateY(-1px);
+.monetization-logo p {
+  margin: 2px 0 0;
+  color: #8ea4c1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
-.secondary-btn {
-  background: #eaf2ff;
-  color: #1769e0;
+
+/* BACK BUTTON */
+
+.back-dashboard-button {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  padding: 10px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
 }
 
-.secondary-btn:hover {
-  background: #dceaff;
+.back-dashboard-button:hover {
+  background: rgba(255, 255, 255, 0.16);
 }
 
-.verification-result {
-  margin-top: 25px;
-  padding: 20px;
-  background: #f7faff;
-  border: 1px solid #dbe8fb;
-  border-radius: 12px;
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.pricing-content {
+  width: min(1250px, 92%);
+  margin: 0 auto;
+  padding: 55px 0 35px;
 }
 
-.result-status {
-  font-weight: bold;
-  color: #1769e0;
-  margin-bottom: 10px;
-}
 
-.result-status span {
-  margin-right: 8px;
-}
+/* =========================================
+   HERO
+========================================= */
 
-.verification-result p {
-  color: #667085;
-  line-height: 1.6;
-}
-
-.verification-result small {
-  color: #8a94a6;
-}
-
-/* ================================
-   INFO BOXES
-================================ */
-
-.info-grid {
-  max-width: 1100px;
-  margin: 30px auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.info-box {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(8, 26, 51, 0.05);
-}
-
-.info-box span {
-  font-size: 26px;
-}
-
-.info-box h3 {
-  margin: 15px 0 8px;
-}
-
-.info-box p {
-  color: #667085;
-  line-height: 1.6;
-}
-
-/* ================================
-   PRICING
-================================ */
-
-.center-heading {
+.pricing-hero {
   text-align: center;
-  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 45px;
 }
 
-.pricing-section {
-  max-width: 1200px;
-  margin: 0 auto 55px;
+.pricing-label {
+  margin: 0 0 10px;
+  color: #1683ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 30px;
+.pricing-hero h1 {
+  margin: 0;
+  color: #10233d;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
 }
 
-.section-heading span {
-  font-size: 30px;
+.pricing-hero h1 span {
+  color: #1683ff;
 }
 
-.section-heading h2 {
-  margin: 10px 0;
-  color: #081a33;
+.pricing-hero > p:last-child {
+  max-width: 620px;
+  margin: 15px auto 0;
+  color: #748399;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-.section-heading p {
-  color: #667085;
-}
+
+/* =========================================
+   PRICING GRID
+========================================= */
 
 .pricing-grid {
   display: grid;
@@ -240,309 +145,342 @@
   gap: 22px;
 }
 
-.price-card {
-  background: white;
-  border-radius: 18px;
-  padding: 30px;
+
+/* =========================================
+   CARD
+========================================= */
+
+.pricing-card {
   position: relative;
-  box-shadow: 0 8px 25px rgba(8, 26, 51, 0.07);
-  border: 1px solid #e7ecf3;
+  background: white;
+  border: 1px solid #e1e8f0;
+  border-radius: 19px;
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  box-shadow: 0 7px 25px rgba(20, 45, 80, 0.05);
+  transition: 0.25s ease;
 }
 
-.price-card h3 {
-  font-size: 21px;
-  margin-bottom: 15px;
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(20, 45, 80, 0.11);
 }
 
-.price {
-  font-size: 30px;
-  font-weight: bold;
-  color: #1769e0;
-  margin-bottom: 15px;
-}
 
-.price small {
-  font-size: 13px;
-  color: #667085;
-  margin-left: 4px;
-}
+/* POPULAR */
 
-.price-card > p {
-  color: #667085;
-  line-height: 1.5;
-  min-height: 48px;
-}
-
-.price-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 25px 0;
-}
-
-.price-card li {
-  padding: 8px 0;
-  color: #465467;
-  font-size: 14px;
-}
-
-.popular-card {
-  border: 2px solid #1769e0;
-  transform: translateY(-8px);
+.pricing-card.featured {
+  border: 2px solid #1683ff;
+  box-shadow: 0 10px 30px rgba(22, 131, 255, 0.13);
 }
 
 .popular-badge {
   position: absolute;
-  top: -13px;
-  right: 20px;
-  background: #1769e0;
+  top: -12px;
+  right: 22px;
+  background: #1683ff;
   color: white;
   padding: 6px 12px;
   border-radius: 20px;
-  font-size: 10px;
-  font-weight: bold;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
 }
 
-.business-card {
-  border-top: 4px solid #081a33;
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.pricing-card-top {
+  text-align: center;
 }
 
-.business-icon {
-  font-size: 30px;
-  margin-bottom: 10px;
+.pricing-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: #edf5ff;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
 }
+
+.pricing-card h2 {
+  margin: 0;
+  color: #172b45;
+  font-size: 21px;
+}
+
+.pricing-card-top p {
+  margin: 7px 0 0;
+  color: #7b899c;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   PRICE
+========================================= */
+
+.pricing-price {
+  text-align: center;
+  margin: 25px 0 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.pricing-price strong {
+  color: #0e2c50;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.pricing-price span {
+  color: #7d8b9d;
+  font-size: 12px;
+  margin-left: 5px;
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px;
+  flex: 1;
+}
+
+.pricing-features li {
+  padding: 8px 0;
+  color: #53647a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.pricing-button {
+  width: 100%;
+  border: none;
+  background: #0b2d58;
+  color: white;
+  padding: 13px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.pricing-button:hover {
+  background: #1683ff;
+  transform: translateY(-1px);
+}
+
+.featured .pricing-button {
+  background: #1683ff;
+}
+
+.featured .pricing-button:hover {
+  background: #0873e6;
+}
+
+
+/* =========================================
+   PROFESSIONAL CARD
+========================================= */
+
+.professional-card {
+  border-color: #d8e5f4;
+}
+
+.professional-card .pricing-icon {
+  background: #fff7df;
+}
+
+
+/* =========================================
+   PAYMENT NOTE
+========================================= */
 
 .pricing-note {
+  margin: 35px auto 0;
   max-width: 900px;
-  margin: 0 auto;
-  background: #fff8e6;
-  border: 1px solid #f1dfaa;
-  border-radius: 12px;
-  padding: 20px;
+  background: white;
+  border: 1px solid #e2e9f1;
+  border-radius: 15px;
+  padding: 19px 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 5px 18px rgba(20, 45, 80, 0.04);
 }
 
-.pricing-note strong {
-  color: #8b6500;
+.pricing-note-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #edf5ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.pricing-note h3 {
+  margin: 0 0 5px;
+  color: #23364e;
+  font-size: 14px;
 }
 
 .pricing-note p {
-  color: #76652f;
-  margin-bottom: 0;
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-/* ================================
-   BUSINESS CENTER
-================================ */
 
-.business-banner {
-  background: linear-gradient(135deg, #081a33, #123b70);
-  color: white;
-  border-radius: 20px;
-  padding: 40px;
+/* =========================================
+   FOOTER
+========================================= */
+
+.pricing-footer {
+  max-width: 1250px;
+  width: 92%;
+  margin: 30px auto 0;
+  padding: 22px 0;
+  border-top: 1px solid #e1e7ee;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  max-width: 1150px;
-  margin: 0 auto 25px;
-}
-
-.banner-label {
+  gap: 12px;
+  color: #8997a8;
   font-size: 11px;
-  letter-spacing: 2px;
-  opacity: 0.8;
 }
 
-.business-banner h2 {
-  font-size: 30px;
-  margin: 10px 0;
+.pricing-footer strong {
+  color: #1d3554;
 }
 
-.business-banner p {
-  max-width: 600px;
-  color: #d7e4f7;
-  line-height: 1.6;
+.pricing-footer button {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #1683ff;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.banner-icon {
-  font-size: 80px;
+.pricing-footer button:hover {
+  text-decoration: underline;
 }
 
-.business-stats {
-  max-width: 1150px;
-  margin: 0 auto 30px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
 
-.business-stats div {
-  background: white;
-  border-radius: 15px;
-  padding: 25px;
-  box-shadow: 0 5px 18px rgba(8, 26, 51, 0.05);
-}
+/* =========================================
+   RESPONSIVE
+========================================= */
 
-.business-stats span {
-  display: block;
-  font-size: 27px;
-  font-weight: bold;
-  color: #1769e0;
-}
+@media (max-width: 1050px) {
 
-.business-stats p {
-  margin: 7px 0 0;
-  color: #667085;
-}
-
-.business-services {
-  max-width: 1150px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-}
-
-.service-card {
-  background: white;
-  padding: 30px;
-  border-radius: 17px;
-  box-shadow: 0 6px 22px rgba(8, 26, 51, 0.06);
-}
-
-.service-icon {
-  font-size: 32px;
-  margin-bottom: 15px;
-}
-
-.service-card h3 {
-  margin-bottom: 10px;
-}
-
-.service-card p {
-  color: #667085;
-  line-height: 1.6;
-  min-height: 50px;
-}
-
-.business-upgrade {
-  max-width: 1150px;
-  margin: 30px auto;
-  padding: 30px;
-  border-radius: 17px;
-  background: #eaf2ff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.business-upgrade span {
-  font-size: 28px;
-}
-
-.business-upgrade h2 {
-  margin: 8px 0;
-}
-
-.business-upgrade p {
-  color: #667085;
-}
-
-/* ================================
-   CERTIFICATES
-================================ */
-
-.empty-certificates {
-  max-width: 700px;
-  margin: 60px auto;
-  background: white;
-  padding: 55px 40px;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 7px 25px rgba(8, 26, 51, 0.06);
-}
-
-.empty-icon {
-  font-size: 60px;
-  margin-bottom: 20px;
-}
-
-.empty-certificates h2 {
-  margin-bottom: 10px;
-}
-
-.empty-certificates p {
-  color: #667085;
-  line-height: 1.6;
-  margin-bottom: 25px;
-}
-
-.certificate-info {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 25px;
-  background: white;
-  border-radius: 15px;
-}
-
-.certificate-info p {
-  color: #667085;
-  line-height: 1.6;
-}
-
-.certificate-list {
-  max-width: 900px;
-  margin: auto;
-}
-
-.certificate-card {
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.certificate-icon {
-  font-size: 35px;
-}
-
-/* ================================
-   MOBILE
-================================ */
-
-@media (max-width: 800px) {
-  .monetization-page {
-    padding: 20px;
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
 
-  .pricing-grid,
-  .info-grid,
-  .business-stats,
-  .business-services {
-    grid-template-columns: 1fr;
-  }
 
-  .popular-card {
-    transform: none;
-  }
-
-  .business-banner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .banner-icon {
-    margin-top: 20px;
-  }
-
-  .business-upgrade {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
+@media (max-width: 700px) {
 
   .monetization-header {
-    flex-direction: column;
+    height: 70px;
+    padding: 0 18px;
+  }
+
+  .monetization-logo h2 {
+    font-size: 19px;
+  }
+
+  .monetization-logo-mark {
+    width: 39px;
+    height: 39px;
+  }
+
+  .back-dashboard-button {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .pricing-content {
+    width: 94%;
+    padding-top: 35px;
+  }
+
+  .pricing-hero {
+    margin-bottom: 35px;
+  }
+
+  .pricing-hero h1 {
+    font-size: 32px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pricing-card {
+    min-height: auto;
+  }
+
+  .pricing-note {
+    align-items: flex-start;
+  }
+
+  .pricing-footer {
+    flex-wrap: wrap;
+  }
+
+  .pricing-footer button {
+    width: 100%;
+    margin-left: 0;
+    text-align: left;
+    padding: 5px 0;
+  }
+}
+
+
+@media (max-width: 420px) {
+
+  .monetization-logo p {
+    display: none;
+  }
+
+  .back-dashboard-button {
+    font-size: 0;
+  }
+
+  .back-dashboard-button::after {
+    content: "←";
+    font-size: 18px;
+  }
+
+  .pricing-card {
+    padding: 22px;
+  }
+
+  .pricing-price strong {
+    font-size: 30px;
   }
 }

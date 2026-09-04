@@ -1,0 +1,562 @@
+* {
+  box-sizing: border-box;
+}
+
+.pricing-page {
+  min-height: 100vh;
+  background: #f6f8fb;
+  color: #10233f;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.pricing-header {
+  height: 82px;
+  background: #071a33;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pricing-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-brand h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.pricing-brand span {
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #9fb0c7;
+}
+
+.pricing-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pricing-nav button {
+  border: none;
+  background: transparent;
+  color: #dce5f1;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pricing-nav button:hover {
+  color: white;
+}
+
+.pricing-menu-button {
+  border: 1px solid #40536c !important;
+  margin-left: 10px;
+  padding: 9px 17px !important;
+  border-radius: 5px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.pricing-hero {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 75px 20px 50px;
+}
+
+.pricing-label {
+  color: #315d91;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.pricing-hero h1 {
+  margin: 0;
+  font-size: 43px;
+  line-height: 1.15;
+  color: #071a33;
+  font-weight: 800;
+}
+
+.pricing-hero p {
+  max-width: 650px;
+  margin: 20px auto 0;
+  color: #65748a;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* =========================
+   TRIAL NOTICE
+========================= */
+
+.trial-notice {
+  width: 86%;
+  max-width: 1120px;
+  margin: 0 auto 45px;
+  padding: 30px 34px;
+  background: white;
+  border: 1px solid #dfe5ec;
+  border-left: 4px solid #173b68;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.notice-label {
+  display: block;
+  color: #315d91;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 9px;
+}
+
+.trial-notice h2 {
+  margin: 0;
+  color: #071a33;
+  font-size: 22px;
+}
+
+.trial-notice p {
+  max-width: 760px;
+  margin: 9px 0 0;
+  color: #6a7789;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.trial-notice button {
+  min-width: 145px;
+  padding: 13px 20px;
+  background: #071a33;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.trial-notice button:hover {
+  background: #163b67;
+}
+
+/* =========================
+   PLANS
+========================= */
+
+.plans-section {
+  width: 86%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.plan-card {
+  position: relative;
+  background: white;
+  border: 1px solid #dfe5ec;
+  padding: 34px;
+  min-height: 525px;
+  display: flex;
+  flex-direction: column;
+}
+
+.recommended-card {
+  border: 2px solid #173b68;
+}
+
+.recommended-badge {
+  position: absolute;
+  top: -1px;
+  right: 28px;
+  background: #173b68;
+  color: white;
+  padding: 8px 14px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.plan-category {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #718198;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+}
+
+.plan-top h2 {
+  margin: 0;
+  font-size: 27px;
+  color: #071a33;
+}
+
+.plan-price {
+  margin: 22px 0 13px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.plan-price strong {
+  font-size: 31px;
+  color: #071a33;
+}
+
+.plan-price span {
+  color: #7b8798;
+  font-size: 13px;
+}
+
+.plan-top p {
+  margin: 0;
+  color: #68768a;
+  line-height: 1.6;
+  font-size: 14px;
+  max-width: 430px;
+}
+
+.included-section {
+  margin-top: 30px;
+  border-top: 1px solid #e5e9ee;
+  padding-top: 22px;
+}
+
+.included-title {
+  font-size: 10px;
+  color: #315d91;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.included-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0 0;
+}
+
+.included-section li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 11px;
+  color: #4e5d72;
+  font-size: 14px;
+}
+
+.included-section li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #315d91;
+}
+
+.plan-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: auto;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.secondary-button {
+  background: white;
+  color: #102b4c;
+  border: 1px solid #b9c4d1;
+}
+
+.secondary-button:hover {
+  background: #f3f6f9;
+}
+
+.primary-button {
+  background: #071a33;
+  color: white;
+  border: 1px solid #071a33;
+}
+
+.primary-button:hover {
+  background: #163b67;
+}
+
+/* =========================
+   HOW IT WORKS
+========================= */
+
+.how-section {
+  width: 86%;
+  max-width: 1120px;
+  margin: 90px auto 0;
+}
+
+.section-heading {
+  text-align: center;
+}
+
+.section-heading > span {
+  font-size: 10px;
+  color: #315d91;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.section-heading h2 {
+  margin: 12px 0 35px;
+  color: #071a33;
+  font-size: 30px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  background: white;
+  border: 1px solid #dfe5ec;
+  padding: 28px;
+  min-height: 205px;
+}
+
+.step-number {
+  font-size: 12px;
+  font-weight: 800;
+  color: #315d91;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.step-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #071a33;
+}
+
+.step-card p {
+  margin: 0;
+  color: #69778a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================
+   PAYMENT
+========================= */
+
+.payment-section {
+  width: 86%;
+  max-width: 1120px;
+  margin: 75px auto;
+  padding: 42px;
+  background: #071a33;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  align-items: center;
+}
+
+.payment-content {
+  max-width: 650px;
+}
+
+.payment-content > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  color: #aebed2;
+}
+
+.payment-content h2 {
+  margin: 12px 0;
+  font-size: 28px;
+}
+
+.payment-content p {
+  margin: 0;
+  color: #b7c3d2;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.payment-methods {
+  min-width: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-method {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  padding: 17px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.payment-method strong {
+  font-size: 14px;
+}
+
+.payment-method span {
+  color: #aebbd0;
+  font-size: 11px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.pricing-footer {
+  background: white;
+  border-top: 1px solid #dfe5ec;
+  padding: 28px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pricing-footer div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pricing-footer strong {
+  color: #071a33;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.pricing-footer span {
+  color: #77859a;
+  font-size: 10px;
+}
+
+.pricing-footer p {
+  margin: 0;
+  color: #8994a3;
+  font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .pricing-header {
+    padding: 0 4%;
+  }
+
+  .pricing-nav button:not(.pricing-menu-button) {
+    display: none;
+  }
+
+  .pricing-hero h1 {
+    font-size: 35px;
+  }
+
+  .plans-section {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .payment-methods {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-header {
+    height: 72px;
+  }
+
+  .pricing-hero {
+    padding-top: 50px;
+  }
+
+  .pricing-hero h1 {
+    font-size: 29px;
+  }
+
+  .pricing-hero p {
+    font-size: 14px;
+  }
+
+  .trial-notice {
+    width: 92%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .trial-notice button {
+    width: 100%;
+  }
+
+  .plans-section,
+  .how-section,
+  .payment-section {
+    width: 92%;
+  }
+
+  .plan-card {
+    padding: 27px;
+  }
+
+  .plan-price strong {
+    font-size: 27px;
+  }
+
+  .payment-section {
+    padding: 28px;
+  }
+
+  .pricing-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 4%;
+  }
+}

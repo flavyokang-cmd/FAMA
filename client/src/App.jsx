@@ -8,29 +8,38 @@ import ReportPhone from "./ReportPhone";
 import SearchPhone from "./SearchPhone";
 import MyReports from "./MyReports";
 
+import Pricing from "./Pricing";
+import Certificates from "./Certificates";
+import Verification from "./Verification";
+import BusinessCenter from "./BusinessCenter";
+import Payment from "./Payment";
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
 
-        {/* HOME */}
-        <Route path="/" element={<Login />} />
-
         {/* AUTHENTICATION */}
+        <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* DASHBOARD */}
+        {/* MAIN DASHBOARD */}
         <Route path="/dashboard" element={<Dashboard />} />
 
-        {/* PHONE REPORTING */}
+        {/* PHONE SERVICES */}
         <Route path="/report-phone" element={<ReportPhone />} />
-
-        {/* PHONE SEARCH */}
         <Route path="/search-phone" element={<SearchPhone />} />
-
-        {/* MY REPORTS */}
         <Route path="/my-reports" element={<MyReports />} />
+
+        {/* FAMA SERVICES */}
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/verification" element={<Verification />} />
+        <Route path="/certificates" element={<Certificates />} />
+        <Route path="/business-center" element={<BusinessCenter />} />
+
+        {/* PAYMENT */}
+        <Route path="/payment" element={<Payment />} />
 
       </Routes>
     </BrowserRouter>

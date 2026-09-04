@@ -7,33 +7,37 @@ function Dashboard() {
 
   const [user, setUser] = useState(null);
   const [reports, setReports] = useState([]);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [access, setAccess] = useState(null);
+
   const [loading, setLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("fama_user");
+    const storedUser = localStorage.getItem("fama_user");
 
-    if (!savedUser) {
+    if (!storedUser) {
       navigate("/login");
       return;
     }
 
     try {
-      const parsedUser = JSON.parse(savedUser);
-
+      const parsedUser = JSON.parse(storedUser);
       setUser(parsedUser);
-      fetchReports();
-    } catch (error) {
-      console.error("User data error:", error);
 
+      fetchReports(parsedUser.id);
+      fetchAccess(parsedUser.id);
+    } catch (error) {
+      console.error("Invalid user information:", error);
       localStorage.removeItem("fama_user");
       navigate("/login");
     }
   }, [navigate]);
 
-  const fetchReports = async () => {
-    setLoading(true);
+  // =====================================================
+  // FETCH REPORTS
+  // =====================================================
 
+  const fetchReports = async () => {
     try {
       const response = await fetch(
         "http://localhost:5000/api/reports"
@@ -43,581 +47,757 @@ function Dashboard() {
 
       if (response.ok && data.success) {
         setReports(data.reports || []);
-      } else {
-        console.error(
-          data.message || "Failed to load reports."
-        );
       }
     } catch (error) {
-      console.error(
-        "Error loading reports:",
-        error
-      );
+      console.error("Unable to load reports:", error);
     } finally {
       setLoading(false);
     }
   };
+
+  // =====================================================
+  // FETCH ACCESS
+  // =====================================================
+
+  const fetchAccess = async (userId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/access/${userId}`
+      );
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setAccess(data.access);
+      } else {
+        setAccess(null);
+      }
+    } catch (error) {
+      console.error("Unable to load account access:", error);
+      setAccess(null);
+    }
+  };
+
+  // =====================================================
+  // NAVIGATION
+  // =====================================================
 
   const handleNavigate = (path) => {
     setMenuOpen(false);
     navigate(path);
   };
 
+  // =====================================================
+  // LOGOUT
+  // =====================================================
+
   const handleLogout = () => {
     localStorage.removeItem("fama_user");
-    navigate("/");
+    localStorage.removeItem("fama_selected_plan");
+
+    navigate("/login");
   };
+
+  // =====================================================
+  // DATE FORMAT
+  // =====================================================
+
+  const formatDate = (date) => {
+    if (!date) return "Not available";
+
+    const parsedDate = new Date(date);
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return "Not available";
+    }
+
+    return parsedDate.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
+  };
+
+  // =====================================================
+  // ACCESS TITLE
+  // =====================================================
+
+  const getAccessTitle = () => {
+    if (!access || !access.hasAccess) {
+      return "Access Expired";
+    }
+
+    if (access.accessType === "trial") {
+      return "Free Trial";
+    }
+
+    if (access.accessType === "subscription") {
+      return "Weekly Access";
+    }
+
+    return "Account Access";
+  };
+
+  // =====================================================
+  // ACCESS MESSAGE
+  // =====================================================
+
+  const getAccessMessage = () => {
+    if (!access || !access.hasAccess) {
+      return "Your FAMA access has expired. Renew your access to continue using protected services.";
+    }
+
+    const days = access.daysRemaining;
+
+    if (access.accessType === "trial") {
+      if (days === 1) {
+        return "Your free trial expires tomorrow.";
+      }
+
+      return `Your free trial expires in ${days} days.`;
+    }
+
+    if (access.accessType === "subscription") {
+      if (days === 1) {
+        return "Your current access expires tomorrow.";
+      }
+
+      return `Your current access expires in ${days} days.`;
+    }
+
+    return `You have ${days} days of access remaining.`;
+  };
+
+  // =====================================================
+  // ACCESS STATUS CLASS
+  // =====================================================
+
+  const getAccessClass = () => {
+    if (!access || !access.hasAccess) {
+      return "access-expired";
+    }
+
+    if (access.daysRemaining <= 1) {
+      return "access-warning";
+    }
+
+    return "access-active";
+  };
+
+  // =====================================================
+  // STATISTICS
+  // =====================================================
+
+  const totalReports = reports.length;
+
+  const reportedCount = reports.filter(
+    (report) => report.status === "Reported"
+  ).length;
+
+  const underReviewCount = reports.filter(
+    (report) => report.status === "Under Review"
+  ).length;
+
+  const recoveredCount = reports.filter(
+    (report) => report.status === "Recovered"
+  ).length;
+
+  const recentReports = reports.slice(0, 5);
+
+  // =====================================================
+  // LOADING
+  // =====================================================
 
   if (!user) {
     return (
       <div className="dashboard-loading">
-        Loading...
+        Loading FAMA...
       </div>
     );
   }
 
-  const reported = reports.filter(
-    (report) =>
-      (report.status || "Reported") ===
-      "Reported"
-  ).length;
-
-  const underReview = reports.filter(
-    (report) =>
-      report.status === "Under Review"
-  ).length;
-
-  const recovered = reports.filter(
-    (report) =>
-      report.status === "Recovered"
-  ).length;
+  // =====================================================
+  // DASHBOARD
+  // =====================================================
 
   return (
     <div className="dashboard">
 
-      {/* TOP NAVIGATION */}
+      {/* =================================================
+          TOP NAVIGATION
+      ================================================= */}
 
-      <header className="top-navbar">
+      <header className="topbar">
 
-        <div
-          className="dashboard-logo"
-          onClick={() =>
-            handleNavigate("/dashboard")
-          }
-        >
-
-          <div className="logo-mark">
-            F
+        <div className="brand-area">
+          <div className="brand-name">
+            FAMA
           </div>
 
-          <div>
-            <h2>FAMA</h2>
-
-            <p>
-              PHONE SECURITY
-            </p>
+          <div className="brand-description">
+            Phone Security System
           </div>
-
         </div>
 
+        <div className="topbar-right">
 
-        {/* MENU */}
-
-        <div className="menu-container">
+          <div className="user-name">
+            {user.full_name}
+          </div>
 
           <button
             className="menu-button"
-            onClick={() =>
-              setMenuOpen(!menuOpen)
-            }
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            ☰
+            MENU
           </button>
-
-
-          {menuOpen && (
-
-            <div className="dropdown-menu">
-
-              <button
-                className="active-dropdown"
-                onClick={() =>
-                  handleNavigate("/dashboard")
-                }
-              >
-                Dashboard
-              </button>
-
-              <button
-                onClick={() =>
-                  handleNavigate("/report-phone")
-                }
-              >
-                Report Phone
-              </button>
-
-              <button
-                onClick={() =>
-                  handleNavigate("/search-phone")
-                }
-              >
-                Search Phone
-              </button>
-
-              <button
-                onClick={() =>
-                  handleNavigate("/my-reports")
-                }
-              >
-                My Reports
-              </button>
-
-              <button
-                onClick={() =>
-                  handleNavigate("/")
-                }
-              >
-                Home
-              </button>
-
-              <div className="dropdown-divider"></div>
-
-              <button
-                className="logout-menu"
-                onClick={handleLogout}
-              >
-                Logout
-              </button>
-
-            </div>
-
-          )}
 
         </div>
 
+        {/* =================================================
+            POPUP MENU
+        ================================================= */}
+
+        {menuOpen && (
+          <div className="menu-popup">
+
+            <button
+              onClick={() => handleNavigate("/dashboard")}
+            >
+              Dashboard
+            </button>
+
+            <button
+              onClick={() => handleNavigate("/report-phone")}
+            >
+              Report Phone
+            </button>
+
+            <button
+              onClick={() => handleNavigate("/search-phone")}
+            >
+              Search Phone
+            </button>
+
+            <button
+              onClick={() => handleNavigate("/my-reports")}
+            >
+              My Reports
+            </button>
+
+            <button
+              onClick={() => handleNavigate("/pricing")}
+            >
+              Pricing
+            </button>
+
+            <button
+              onClick={() => handleNavigate("/verification")}
+            >
+              Verification
+            </button>
+
+            <button
+              onClick={() => handleNavigate("/certificates")}
+            >
+              Certificates
+            </button>
+
+            <button
+              className="logout-menu-button"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+
+          </div>
+        )}
+
       </header>
 
+      {/* =================================================
+          MAIN CONTENT
+      ================================================= */}
 
-      {/* MAIN CONTENT */}
+      <main className="dashboard-content">
 
-      <main className="dashboard-main">
+        {/* WELCOME */}
 
-
-        {/* WELCOME SECTION */}
-
-        <section className="dashboard-top">
+        <section className="welcome-section">
 
           <div>
-
-            <p className="welcome-text">
-              DASHBOARD OVERVIEW
+            <p className="section-label">
+              FAMA ACCOUNT
             </p>
 
             <h1>
-              Welcome back,{" "}
-              {user.full_name || "User"}
+              Welcome, {user.full_name}
             </h1>
 
-            <p className="dashboard-subtitle">
-              Monitor phone reports and manage
-              security information from one place.
+            <p className="welcome-text">
+              Manage your phone security reports and
+              monitor your account access from one place.
             </p>
-
           </div>
-
-
-          {/* USER PROFILE */}
 
           <div className="profile-box">
 
-            <div className="profile-avatar">
-              {(user.full_name || "U")
-                .charAt(0)
-                .toUpperCase()}
+            <div className="profile-initial">
+              {user.full_name
+                ? user.full_name.charAt(0).toUpperCase()
+                : "U"}
             </div>
 
             <div>
+              <strong>{user.full_name}</strong>
+              <span>{user.email}</span>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* =================================================
+            ACCESS NOTIFICATION
+        ================================================= */}
+
+        <section className={`access-card ${getAccessClass()}`}>
+
+          <div className="access-left">
+
+            <p className="access-label">
+              ACCOUNT ACCESS
+            </p>
+
+            <h2>
+              {getAccessTitle()}
+            </h2>
+
+            <p className="access-message">
+              {getAccessMessage()}
+            </p>
+
+            {access && access.accessEndsAt && (
+              <p className="access-date">
+                Access ends on{" "}
+                <strong>
+                  {formatDate(access.accessEndsAt)}
+                </strong>
+              </p>
+            )}
+
+          </div>
+
+          <div className="access-right">
+
+            {access && access.hasAccess ? (
+              <>
+                <div className="days-number">
+                  {access.daysRemaining}
+                </div>
+
+                <div className="days-label">
+                  {access.daysRemaining === 1
+                    ? "DAY LEFT"
+                    : "DAYS LEFT"}
+                </div>
+
+                {access.accessType === "trial" && (
+                  <button
+                    className="renew-button"
+                    onClick={() => navigate("/pricing")}
+                  >
+                    View Plans
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <div className="expired-text">
+                  EXPIRED
+                </div>
+
+                <button
+                  className="renew-button"
+                  onClick={() => navigate("/pricing")}
+                >
+                  Renew Access
+                </button>
+              </>
+            )}
+
+          </div>
+
+        </section>
+
+        {/* =================================================
+            EXPIRATION NOTICE
+        ================================================= */}
+
+        {access &&
+          access.hasAccess &&
+          access.daysRemaining <= 2 && (
+            <div className="expiration-notice">
 
               <strong>
-                {user.full_name || "User"}
+                Access Reminder
               </strong>
 
-              <p>
-                {user.email}
+              <span>
+                {access.daysRemaining === 1
+                  ? "Your access expires tomorrow. Renew for 5,000 FCFA to continue."
+                  : "Your access is almost finished. Consider renewing before it expires."}
+              </span>
+
+              <button
+                onClick={() => navigate("/pricing")}
+              >
+                Renew
+              </button>
+
+            </div>
+          )}
+
+        {/* =================================================
+            OVERVIEW
+        ================================================= */}
+
+        <section className="section-block">
+
+          <div className="section-heading">
+
+            <div>
+              <p className="section-label">
+                OVERVIEW
               </p>
 
+              <h2>
+                Report Activity
+              </h2>
+            </div>
+
+            <button
+              className="refresh-button"
+              onClick={() => {
+                fetchReports();
+                if (user?.id) {
+                  fetchAccess(user.id);
+                }
+              }}
+            >
+              Refresh
+            </button>
+
+          </div>
+
+          <div className="stats-grid">
+
+            <div className="stat-card">
+              <span>Total Reports</span>
+              <strong>{totalReports}</strong>
+            </div>
+
+            <div className="stat-card">
+              <span>Reported</span>
+              <strong>{reportedCount}</strong>
+            </div>
+
+            <div className="stat-card">
+              <span>Under Review</span>
+              <strong>{underReviewCount}</strong>
+            </div>
+
+            <div className="stat-card">
+              <span>Recovered</span>
+              <strong>{recoveredCount}</strong>
             </div>
 
           </div>
 
         </section>
 
+        {/* =================================================
+            QUICK ACTIONS
+        ================================================= */}
 
-        {/* STATISTICS */}
+        <section className="section-block">
 
-        <section className="stats-grid">
-
-          <div className="stat-card">
-
-            <p>
-              TOTAL REPORTS
-            </p>
-
-            <h2>
-              {reports.length}
-            </h2>
-
-            <span>
-              All reports in the system
-            </span>
-
-          </div>
-
-
-          <div className="stat-card">
-
-            <p>
-              REPORTED
-            </p>
-
-            <h2>
-              {reported}
-            </h2>
-
-            <span>
-              Active phone reports
-            </span>
-
-          </div>
-
-
-          <div className="stat-card">
-
-            <p>
-              UNDER REVIEW
-            </p>
-
-            <h2>
-              {underReview}
-            </h2>
-
-            <span>
-              Reports being investigated
-            </span>
-
-          </div>
-
-
-          <div className="stat-card">
-
-            <p>
-              RECOVERED
-            </p>
-
-            <h2>
-              {recovered}
-            </h2>
-
-            <span>
-              Successfully recovered
-            </span>
-
-          </div>
-
-        </section>
-
-
-        {/* QUICK ACTIONS */}
-
-        <section className="quick-actions">
-
-          <div className="section-title">
-
-            <p>
-              QUICK ACTIONS
-            </p>
-
-            <h2>
-              What would you like to do?
-            </h2>
-
-          </div>
-
-
-          <div className="action-grid">
-
-
-            <button
-              className="action-card"
-              onClick={() =>
-                handleNavigate("/report-phone")
-              }
-            >
-
-              <div className="action-icon">
-                +
-              </div>
-
-              <h3>
-                Report a Phone
-              </h3>
-
-              <p>
-                Submit information about a lost
-                or stolen phone.
-              </p>
-
-              <span>
-                Create Report →
-              </span>
-
-            </button>
-
-
-            <button
-              className="action-card"
-              onClick={() =>
-                handleNavigate("/search-phone")
-              }
-            >
-
-              <div className="action-icon">
-                ⌕
-              </div>
-
-              <h3>
-                Search a Phone
-              </h3>
-
-              <p>
-                Check whether a phone has already
-                been reported in FAMA.
-              </p>
-
-              <span>
-                Search Now →
-              </span>
-
-            </button>
-
-
-            <button
-              className="action-card"
-              onClick={() =>
-                handleNavigate("/my-reports")
-              }
-            >
-
-              <div className="action-icon">
-                ▤
-              </div>
-
-              <h3>
-                My Reports
-              </h3>
-
-              <p>
-                View and manage the phones you
-                have personally reported.
-              </p>
-
-              <span>
-                View Reports →
-              </span>
-
-            </button>
-
-          </div>
-
-        </section>
-
-
-        {/* RECENT REPORTS */}
-
-        <section className="recent-reports">
-
-          <div className="reports-header">
+          <div className="section-heading">
 
             <div>
+              <p className="section-label">
+                QUICK ACTIONS
+              </p>
+
+              <h2>
+                Phone Management
+              </h2>
+            </div>
+
+          </div>
+
+          <div className="actions-grid">
+
+            <button
+              className="action-card"
+              onClick={() => navigate("/report-phone")}
+            >
+              <span className="action-title">
+                Report Phone
+              </span>
+
+              <span className="action-description">
+                Register a lost or stolen phone.
+              </span>
+            </button>
+
+            <button
+              className="action-card"
+              onClick={() => navigate("/search-phone")}
+            >
+              <span className="action-title">
+                Search Phone
+              </span>
+
+              <span className="action-description">
+                Search reported phones using available information.
+              </span>
+            </button>
+
+            <button
+              className="action-card"
+              onClick={() => navigate("/my-reports")}
+            >
+              <span className="action-title">
+                My Reports
+              </span>
+
+              <span className="action-description">
+                View and manage your phone reports.
+              </span>
+            </button>
+
+          </div>
+
+        </section>
+
+        {/* =================================================
+            FAMA SERVICES
+        ================================================= */}
+
+        <section className="section-block">
+
+          <div className="section-heading">
+
+            <div>
+              <p className="section-label">
+                FAMA SERVICES
+              </p>
+
+              <h2>
+                Security Services
+              </h2>
+            </div>
+
+          </div>
+
+          <div className="services-grid">
+
+            <button
+              className="service-card"
+              onClick={() => navigate("/report-phone")}
+            >
+              <h3>
+                Phone Protection
+              </h3>
 
               <p>
-                PHONE REPORTS
+                Report and manage lost or stolen phones.
+              </p>
+            </button>
+
+            <button
+              className="service-card"
+              onClick={() => navigate("/search-phone")}
+            >
+              <h3>
+                Phone Search
+              </h3>
+
+              <p>
+                Search FAMA records for reported devices.
+              </p>
+            </button>
+
+            <button
+              className="service-card"
+              onClick={() => navigate("/verification")}
+            >
+              <h3>
+                Phone Verification
+              </h3>
+
+              <p>
+                Verify the status of a phone before making a decision.
+              </p>
+            </button>
+
+            <button
+              className="service-card"
+              onClick={() => navigate("/certificates")}
+            >
+              <h3>
+                Certificates
+              </h3>
+
+              <p>
+                Access available FAMA phone certificates.
+              </p>
+            </button>
+
+          </div>
+
+        </section>
+
+        {/* =================================================
+            RECENT REPORTS
+        ================================================= */}
+
+        <section className="section-block">
+
+          <div className="section-heading">
+
+            <div>
+              <p className="section-label">
+                ACTIVITY
               </p>
 
               <h2>
                 Recent Reports
               </h2>
-
             </div>
 
-
             <button
-              className="refresh-btn"
-              onClick={fetchReports}
-              disabled={loading}
+              className="view-all-button"
+              onClick={() => navigate("/my-reports")}
             >
-              {loading
-                ? "Loading..."
-                : "Refresh"}
+              View All
             </button>
 
           </div>
 
+          <div className="reports-container">
 
-          {loading ? (
-
-            <div className="empty-reports">
-
-              <div className="empty-number">
-                ...
+            {loading ? (
+              <div className="empty-message">
+                Loading reports...
               </div>
+            ) : recentReports.length === 0 ? (
+              <div className="empty-message">
 
-              <h3>
-                Loading Reports
-              </h3>
+                <h3>
+                  No reports yet
+                </h3>
 
-              <p>
-                Please wait while FAMA loads
-                the latest phone reports.
-              </p>
+                <p>
+                  You have not submitted any phone reports.
+                </p>
 
-            </div>
+                <button
+                  onClick={() => navigate("/report-phone")}
+                >
+                  Report a Phone
+                </button>
 
-          ) : reports.length === 0 ? (
-
-            <div className="empty-reports">
-
-              <div className="empty-number">
-                00
               </div>
+            ) : (
+              <div className="reports-table-wrapper">
 
-              <h3>
-                No Reports Yet
-              </h3>
+                <table className="reports-table">
 
-              <p>
-                There are currently no phone reports
-                in the FAMA security system.
-              </p>
+                  <thead>
+                    <tr>
+                      <th>Phone</th>
+                      <th>IMEI</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
 
-              <button
-                className="empty-action-btn"
-                onClick={() =>
-                  handleNavigate("/report-phone")
-                }
-              >
-                Report a Phone →
-              </button>
+                  <tbody>
 
-            </div>
-
-          ) : (
-
-            <div className="reports-table-wrapper">
-
-              <table className="reports-table">
-
-                <thead>
-
-                  <tr>
-
-                    <th>
-                      Phone
-                    </th>
-
-                    <th>
-                      IMEI
-                    </th>
-
-                    <th>
-                      Location
-                    </th>
-
-                    <th>
-                      Status
-                    </th>
-
-                  </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                  {reports
-                    .slice(0, 10)
-                    .map((report) => (
-
+                    {recentReports.map((report) => (
                       <tr key={report.id}>
 
                         <td>
-
-                          <div className="phone-info">
-
-                            <strong>
-                              {report.brand || "Unknown"}{" "}
-                              {report.model || ""}
-                            </strong>
-
-                            <span>
-                              {report.color ||
-                                "Color not provided"}
-                            </span>
-
-                          </div>
-
+                          <strong>
+                            {report.brand} {report.model}
+                          </strong>
                         </td>
-
-
-                        <td className="imei-cell">
-
-                          {report.imei ||
-                            "Not provided"}
-
-                        </td>
-
 
                         <td>
-
-                          {report.incident_location ||
-                            "Not provided"}
-
+                          {report.imei}
                         </td>
 
+                        <td>
+                          {report.incident_location}
+                        </td>
 
                         <td>
-
                           <span
-                            className={`status status-${(
-                              report.status ||
-                              "Reported"
+                            className={`status status-${String(
+                              report.status || ""
                             )
                               .toLowerCase()
                               .replace(/\s+/g, "-")}`}
                           >
-
-                            {report.status ||
-                              "Reported"}
-
+                            {report.status}
                           </span>
+                        </td>
 
+                        <td>
+                          {formatDate(report.incident_date)}
                         </td>
 
                       </tr>
-
                     ))}
 
-                </tbody>
+                  </tbody>
 
-              </table>
+                </table>
 
-            </div>
+              </div>
+            )}
 
-          )}
+          </div>
 
         </section>
 
       </main>
+
+      {/* =================================================
+          FOOTER
+      ================================================= */}
+
+      <footer className="dashboard-footer">
+
+        <div>
+          <strong>FAMA</strong>
+          <span>
+            Phone Security System
+          </span>
+        </div>
+
+        <p>
+          Secure reporting and phone protection platform.
+        </p>
+
+        <p>
+          © {new Date().getFullYear()} FAMA. All rights reserved.
+        </p>
+
+      </footer>
 
     </div>
   );

@@ -1,207 +1,306 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "./Monetization.css";
+import "./Pricing.css";
 
-export default function Pricing() {
+function Pricing() {
   const navigate = useNavigate();
 
-  const individualPlans = [
-    {
-      name: "Basic",
-      price: "Free",
-      description: "For individuals who want basic phone protection.",
-      features: [
-        "Create an account",
-        "Report a lost phone",
-        "Report a stolen phone",
-        "Basic device search",
-        "View your reports",
-      ],
-      button: "Start Free",
-      popular: false,
-    },
-    {
-      name: "Verification",
-      price: "500 FCFA",
-      description: "For users who need a detailed verification.",
-      features: [
-        "Device verification",
-        "IMEI verification request",
-        "Verification result",
-        "Verification history",
-        "Digital verification record",
-      ],
-      button: "Verify a Phone",
-      popular: true,
-    },
-    {
-      name: "Certificate",
-      price: "1,000 FCFA",
-      description: "For users who need a downloadable record.",
-      features: [
-        "Device verification",
-        "Verification result",
-        "Digital certificate",
-        "Certificate reference number",
-        "Verification history",
-      ],
-      button: "Get Certificate",
-      popular: false,
-    },
-  ];
+  const user = JSON.parse(localStorage.getItem("fama_user") || "null");
 
-  const businessPlans = [
-    {
-      name: "Starter",
-      price: "2,000 FCFA",
-      period: "/month",
-      description: "For small phone businesses.",
-      features: [
-        "Business account",
-        "Device verification",
-        "Verification history",
-        "Business dashboard",
-      ],
-    },
-    {
-      name: "Business",
-      price: "5,000 FCFA",
-      period: "/month",
-      description: "For growing phone businesses.",
-      features: [
-        "Everything in Starter",
-        "More verification requests",
-        "Business reports",
-        "Digital certificates",
-        "Priority support",
-      ],
-    },
-    {
-      name: "Professional",
-      price: "10,000 FCFA",
-      period: "/month",
-      description: "For larger phone businesses.",
-      features: [
-        "Everything in Business",
-        "Advanced dashboard",
-        "Large verification allowance",
-        "Verification analytics",
-        "Priority business support",
-      ],
-    },
-  ];
+  const handleStartFree = () => {
+    localStorage.setItem(
+      "fama_selected_plan",
+      JSON.stringify({
+        name: "Free Access",
+        amount: 0,
+        days: 7,
+        type: "trial",
+      })
+    );
+
+    navigate("/dashboard");
+  };
+
+  const handleContinue = () => {
+    localStorage.setItem(
+      "fama_selected_plan",
+      JSON.stringify({
+        name: "Weekly Access",
+        amount: 5000,
+        days: 7,
+        type: "subscription",
+      })
+    );
+
+    navigate("/payment");
+  };
+
+  const goTo = (path) => {
+    navigate(path);
+  };
 
   return (
-    <div className="monetization-page">
-      <div className="monetization-header">
-        <button className="back-btn" onClick={() => navigate("/dashboard")}>
-          ← Dashboard
-        </button>
+    <div className="pricing-page">
 
-        <div className="center-heading">
-          <span className="security-label">🛡 FAMA</span>
-          <h1>Simple & Transparent Pricing</h1>
-          <p>Protect phones. Verify devices. Build trust.</p>
-        </div>
-      </div>
-
-      <section className="pricing-section">
-        <div className="section-heading">
-          <span>👤</span>
-          <h2>Individual Plans</h2>
-          <p>Choose the service that fits your needs.</p>
+      {/* HEADER */}
+      <header className="pricing-header">
+        <div className="pricing-brand">
+          <h2>FAMA</h2>
+          <span>PHONE SECURITY SYSTEM</span>
         </div>
 
-        <div className="pricing-grid">
-          {individualPlans.map((plan) => (
-            <div
-              className={`price-card ${
-                plan.popular ? "popular-card" : ""
-              }`}
-              key={plan.name}
+        <nav className="pricing-nav">
+          <button onClick={() => goTo("/dashboard")}>
+            Dashboard
+          </button>
+
+          <button onClick={() => goTo("/my-reports")}>
+            My Reports
+          </button>
+
+          <button onClick={() => goTo("/search-phone")}>
+            Search Phone
+          </button>
+
+          <button
+            className="pricing-menu-button"
+            onClick={() => goTo("/dashboard")}
+          >
+            MENU
+          </button>
+        </nav>
+      </header>
+
+      {/* HERO */}
+      <main>
+
+        <section className="pricing-hero">
+          <div className="pricing-label">FAMA ACCESS PLANS</div>
+
+          <h1>Simple and Transparent Pricing</h1>
+
+          <p>
+            Start with seven days of free access. Continue using FAMA
+            for 5,000 FCFA every seven days after your free period.
+          </p>
+        </section>
+
+        {/* TRIAL NOTICE */}
+        <section className="trial-notice">
+          <div>
+            <span className="notice-label">NEW USERS</span>
+
+            <h2>Your first 7 days are free</h2>
+
+            <p>
+              No payment is required when you create your account.
+              After the first seven days, continued access costs
+              5,000 FCFA for each additional seven-day period.
+            </p>
+          </div>
+
+          <button onClick={handleStartFree}>
+            Start Free
+          </button>
+        </section>
+
+        {/* PRICING CARDS */}
+        <section className="plans-section">
+
+          {/* FREE PLAN */}
+          <article className="plan-card">
+
+            <div className="plan-top">
+              <span className="plan-category">
+                STARTER ACCESS
+              </span>
+
+              <h2>Free Access</h2>
+
+              <div className="plan-price">
+                <strong>FREE</strong>
+                <span>/ 7 days</span>
+              </div>
+
+              <p>
+                Get started with FAMA and access the platform
+                for your first seven days.
+              </p>
+            </div>
+
+            <div className="included-section">
+              <span className="included-title">
+                INCLUDED
+              </span>
+
+              <ul>
+                <li>7 days free access</li>
+                <li>Report lost or stolen phones</li>
+                <li>Search reported phones</li>
+                <li>View your reports</li>
+                <li>Access the FAMA dashboard</li>
+              </ul>
+            </div>
+
+            <button
+              className="plan-button secondary-button"
+              onClick={handleStartFree}
             >
-              {plan.popular && (
-                <div className="popular-badge">MOST POPULAR</div>
-              )}
+              Start Free Access
+            </button>
 
-              <h3>{plan.name}</h3>
+          </article>
 
-              <div className="price">
-                {plan.price}
+          {/* PAID PLAN */}
+          <article className="plan-card recommended-card">
+
+            <div className="recommended-badge">
+              RECOMMENDED
+            </div>
+
+            <div className="plan-top">
+              <span className="plan-category">
+                CONTINUED ACCESS
+              </span>
+
+              <h2>Weekly Access</h2>
+
+              <div className="plan-price">
+                <strong>5,000 FCFA</strong>
+                <span>/ 7 days</span>
               </div>
 
-              <p>{plan.description}</p>
+              <p>
+                Continue using FAMA after your free period
+                with full access for seven days.
+              </p>
+            </div>
+
+            <div className="included-section">
+              <span className="included-title">
+                INCLUDED
+              </span>
 
               <ul>
-                {plan.features.map((feature) => (
-                  <li key={feature}>✓ {feature}</li>
-                ))}
+                <li>7 days full access</li>
+                <li>Report lost or stolen phones</li>
+                <li>Search reported phones</li>
+                <li>Manage your reports</li>
+                <li>Phone verification</li>
+                <li>FAMA certificates</li>
               </ul>
-
-              <button
-                className="primary-btn"
-                onClick={() => {
-                  if (plan.name === "Verification") {
-                    navigate("/verification");
-                  } else if (plan.name === "Certificate") {
-                    navigate("/certificates");
-                  } else {
-                    navigate("/dashboard");
-                  }
-                }}
-              >
-                {plan.button}
-              </button>
             </div>
-          ))}
-        </div>
-      </section>
 
-      <section className="pricing-section business-pricing">
-        <div className="section-heading">
-          <span>🏢</span>
-          <h2>Business Plans</h2>
-          <p>Powerful tools for phone shops and businesses.</p>
-        </div>
+            <button
+              className="plan-button primary-button"
+              onClick={handleContinue}
+            >
+              Continue for 5,000 FCFA
+            </button>
 
-        <div className="pricing-grid">
-          {businessPlans.map((plan) => (
-            <div className="price-card business-card" key={plan.name}>
-              <div className="business-icon">🏢</div>
+          </article>
 
-              <h3>{plan.name}</h3>
+        </section>
 
-              <div className="price">
-                {plan.price}
-                <small>{plan.period}</small>
-              </div>
+        {/* HOW IT WORKS */}
+        <section className="how-section">
 
-              <p>{plan.description}</p>
+          <div className="section-heading">
+            <span>HOW IT WORKS</span>
 
-              <ul>
-                {plan.features.map((feature) => (
-                  <li key={feature}>✓ {feature}</li>
-                ))}
-              </ul>
+            <h2>Access FAMA in Three Steps</h2>
+          </div>
 
-              <button
-                className="secondary-btn"
-                onClick={() => navigate("/business-center")}
-              >
-                Open Business Center
-              </button>
+          <div className="steps-grid">
+
+            <div className="step-card">
+              <div className="step-number">01</div>
+
+              <h3>Create an account</h3>
+
+              <p>
+                Register on FAMA and receive seven days
+                of free access.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
 
-      <div className="pricing-note">
-        <strong>🔐 Secure payments</strong>
+            <div className="step-card">
+              <div className="step-number">02</div>
+
+              <h3>Use FAMA</h3>
+
+              <p>
+                Report, search and manage phone security
+                information.
+              </p>
+            </div>
+
+            <div className="step-card">
+              <div className="step-number">03</div>
+
+              <h3>Continue for 5,000 FCFA</h3>
+
+              <p>
+                After the free period, pay 5,000 FCFA
+                for another seven days.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* PAYMENT */}
+        <section className="payment-section">
+
+          <div className="payment-content">
+
+            <span>PAYMENT</span>
+
+            <h2>Secure Payment Options</h2>
+
+            <p>
+              When you continue after your free period,
+              you will be directed to the FAMA payment page
+              where available payment methods can be selected.
+            </p>
+
+          </div>
+
+          <div className="payment-methods">
+
+            <div className="payment-method">
+              <strong>MTN Mobile Money</strong>
+              <span>Available payment method</span>
+            </div>
+
+            <div className="payment-method">
+              <strong>Orange Money</strong>
+              <span>Available payment method</span>
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+      {/* FOOTER */}
+      <footer className="pricing-footer">
+
+        <div>
+          <strong>FAMA</strong>
+          <span>Phone Security System</span>
+        </div>
+
         <p>
-          Payment confirmation should be handled by the FAMA backend before
-          paid services are activated.
+          © 2026 FAMA. Secure phone reporting and verification.
         </p>
-      </div>
+
+      </footer>
+
     </div>
   );
 }
+
+export default Pricing;
